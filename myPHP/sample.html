@@ -1,0 +1,70 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Arrivals</title>
+<link rel="stylesheet" href="stylee.css">
+</head>
+<body>
+
+<h2 id="title">Men New Arrivals</h2>
+
+<div id="cards-container">
+  <div class="card">
+    <img src="men1.jpg" alt="Men 1">
+    <h3>Shirt</h3>
+  </div>
+  <div class="card">
+    <img src="men2.jpg" alt="Men 2">
+    <h3>T-Shirt</h3>
+  </div>
+  <div class="card">
+    <img src="men3.jpg" alt="Men 3">
+    <h3>Jacket</h3>
+  </div>
+</div>
+
+<div class="buttons">
+  <button id="menBtn">Men</button>
+  <button id="womenBtn">Women</button>
+</div>
+
+<script src="cards.js">
+    // Men products
+const menProducts = [
+  { img: "men1.jpg", name: "Shirt" },
+  { img: "men2.jpg", name: "T-Shirt" },
+  { img: "men3.jpg", name: "Jacket" }
+];
+
+// Women products
+const womenProducts = [
+  { img: "women1.jpg", name: "Dress" },
+  { img: "women2.jpg", name: "Top" },
+  { img: "women3.jpg", name: "Skirt" }
+];
+
+// DOM Elements
+const title = document.getElementById("title");
+const cardsContainer = document.getElementById("cards-container");
+const menBtn = document.getElementById("menBtn");
+const womenBtn = document.getElementById("womenBtn");
+
+// Function to update cards
+function updateCards(products, category) {
+  title.textContent = category + " New Arrivals";
+  const cards = cardsContainer.querySelectorAll(".card");
+  cards.forEach((card, index) => {
+    card.querySelector("img").src = products[index].img;
+    card.querySelector("h3").textContent = products[index].name;
+  });
+}
+
+// Button events
+menBtn.addEventListener("click", () => updateCards(menProducts, "Men"));
+womenBtn.addEventListener("click", () => updateCards(womenProducts, "Women"));
+
+</script>
+</body>
+</html>

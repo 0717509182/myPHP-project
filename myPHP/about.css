@@ -1,0 +1,15 @@
+.footer {
+  background-color: #111;   /* Dark background */
+  color: white;             /* White text */
+  text-align: center;       /* Center align */
+  padding: 20px 0;          /* Padding top & bottom */
+}
+
+.footer a {
+  color: #d50f26;           /* Red links (koko color) */
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
